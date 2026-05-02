@@ -1,0 +1,5 @@
+1,Grilled Chicken,12.50,Meals
+2,Caesar Salad,8.00,Meals
+3,Coca Cola,2.50,Drinks
+4,Orange Juice,3.00,Drinks
+5,Chocolate Cake,5.50,Desserts

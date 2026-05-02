@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Name: Abd Al-Rahman Moen Hemaid
+    ID: 120240672
+    Page: Tables Management
+-->
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.TablesController"
+            prefWidth="950" prefHeight="620"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!--  TOP NAV BAR  -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: #16213e;
+                     -fx-padding: 12 20 12 20;">
+
+            <Label text="🍽 Restaurant System"
+                   style="-fx-font-size: 18;
+                          -fx-text-fill: #e94560;
+                          -fx-font-weight: bold;"/>
+
+            <Region>
+                <HBox.hgrow>ALWAYS</HBox.hgrow>
+            </Region>
+
+            <Button text="🏠 Dashboard" onAction="#goToDashboard"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="📋 Tables"
+                    style="-fx-background-color: #e94560;
+                           -fx-text-fill: white;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="🍔 Menu" onAction="#goToMenu"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="📝 Orders" onAction="#goToOrders"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+        </HBox>
+    </top>
+
+    <!--  MAIN CONTENT  -->
+    <center>
+        <HBox spacing="20" style="-fx-padding: 20;">
+
+            <!--  Left: TableView  -->
+            <VBox spacing="10">
+                <HBox.hgrow>ALWAYS</HBox.hgrow>
+
+                <Label text="Tables Management"
+                       style="-fx-font-size: 16;
+                              -fx-text-fill: white;
+                              -fx-font-weight: bold;"/>
+
+                <TableView fx:id="tablesTableView"
+                           prefWidth="620" prefHeight="490"
+                           style="-fx-background-color: #16213e;
+                                  -fx-border-color: #e94560;
+                                  -fx-border-radius: 5;">
+                    <columns>
+                        <TableColumn fx:id="idColumn"
+                                     text="ID"       prefWidth="60"/>
+                        <TableColumn fx:id="tableNoColumn"
+                                     text="Table No." prefWidth="140"/>
+                        <TableColumn fx:id="capacityColumn"
+                                     text="Capacity"  prefWidth="130"/>
+                        <TableColumn fx:id="statusColumn"
+                                     text="Status"    prefWidth="150"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No tables found."
+                               style="-fx-text-fill: #888;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!--  Right: Form Panel  -->
+            <VBox spacing="12" prefWidth="245"
+                  style="-fx-background-color: #16213e;
+                         -fx-padding: 22;
+                         -fx-background-radius: 8;
+                         -fx-border-color: #e94560;
+                         -fx-border-radius: 8;">
+
+                <Label text="Table Details"
+                       style="-fx-font-size: 15;
+                              -fx-text-fill: #e94560;
+                              -fx-font-weight: bold;"/>
+
+                <Separator/>
+
+                <Label text="Table Number:"
+                       style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                <TextField fx:id="tableNumberField"
+                           promptText="e.g.  1"
+                           style="-fx-background-color: #1a1a2e;
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: #555;
+                                  -fx-padding: 8;"/>
+
+                <Label text="Capacity:"
+                       style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                <TextField fx:id="capacityField"
+                           promptText="e.g.  4"
+                           style="-fx-background-color: #1a1a2e;
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: #555;
+                                  -fx-padding: 8;"/>
+
+                <Label text="Status:"
+                       style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                <ComboBox fx:id="statusCombo" prefWidth="201"
+                          style="-fx-background-color: #1a1a2e;"/>
+
+                <VBox spacing="8" style="-fx-padding: 6 0 0 0;">
+                    <Button text="➕  Add Table"    onAction="#handleAdd"
+                            prefWidth="201"
+                            style="-fx-background-color: #28a745;
+                                   -fx-text-fill: white; -fx-font-size: 13;
+                                   -fx-cursor: hand; -fx-padding: 8;
+                                   -fx-background-radius: 5;"/>
+                    <Button text="✏  Update Table" onAction="#handleUpdate"
+                            prefWidth="201"
+                            style="-fx-background-color: #e94560;
+                                   -fx-text-fill: white; -fx-font-size: 13;
+                                   -fx-cursor: hand; -fx-padding: 8;
+                                   -fx-background-radius: 5;"/>
+                    <Button text="🗑  Delete Table" onAction="#handleDelete"
+                            prefWidth="201"
+                            style="-fx-background-color: #dc3545;
+                                   -fx-text-fill: white; -fx-font-size: 13;
+                                   -fx-cursor: hand; -fx-padding: 8;
+                                   -fx-background-radius: 5;"/>
+                    <Button text="🔄  Clear"        onAction="#handleClear"
+                            prefWidth="201"
+                            style="-fx-background-color: #6c757d;
+                                   -fx-text-fill: white; -fx-font-size: 13;
+                                   -fx-cursor: hand; -fx-padding: 8;
+                                   -fx-background-radius: 5;"/>
+                </VBox>
+
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

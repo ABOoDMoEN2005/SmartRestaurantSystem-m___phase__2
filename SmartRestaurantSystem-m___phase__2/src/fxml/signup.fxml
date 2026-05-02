@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.SignupController"
+      alignment="CENTER" spacing="15"
+      style="-fx-background-color: #1a1a2e; -fx-padding: 40;">
+
+    <Label text="🍽 Restaurant System" 
+           style="-fx-font-size: 24; -fx-text-fill: #e94560; -fx-font-weight: bold;"/>
+
+    <Label text="Sign Up" 
+           style="-fx-font-size: 18; -fx-text-fill: white;"/>
+
+    <TextField fx:id="firstNameField" 
+               promptText="First Name"
+               prefWidth="300"
+               style="-fx-background-color: #16213e; -fx-text-fill: white; -fx-padding: 10;"/>
+
+    <TextField fx:id="lastNameField" 
+               promptText="Last Name"
+               prefWidth="300"
+               style="-fx-background-color: #16213e; -fx-text-fill: white; -fx-padding: 10;"/>
+
+    <TextField fx:id="emailField" 
+               promptText="Email"
+               prefWidth="300"
+               style="-fx-background-color: #16213e; -fx-text-fill: white; -fx-padding: 10;"/>
+
+    <PasswordField fx:id="passwordField" 
+                   promptText="Password"
+                   prefWidth="300"
+                   style="-fx-background-color: #16213e; -fx-text-fill: white; -fx-padding: 10;"/>
+
+    <PasswordField fx:id="confirmPasswordField" 
+                   promptText="Confirm Password"
+                   prefWidth="300"
+                   style="-fx-background-color: #16213e; -fx-text-fill: white; -fx-padding: 10;"/>
+
+    <Button text="Sign Up"
+            onAction="#handleSignUp"
+            prefWidth="300"
+            style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 14;"/>
+
+    <Button text="Already have an account? Login"
+            onAction="#goToLogin"
+            style="-fx-background-color: transparent; -fx-text-fill: #e94560;"/>
+
+</VBox>

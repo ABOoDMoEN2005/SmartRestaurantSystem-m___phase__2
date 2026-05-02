@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Name: Mohammed Kareem Kohail
+    ID: 120230957
+    Page: Orders Management
+-->
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.OrdersController"
+            prefWidth="950" prefHeight="620"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- ═══════════════ TOP NAV BAR ═══════════════ -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: #16213e;
+                     -fx-padding: 12 20 12 20;">
+
+            <Label text="🍽 Restaurant System"
+                   style="-fx-font-size: 18;
+                          -fx-text-fill: #e94560;
+                          -fx-font-weight: bold;"/>
+
+            <Region>
+                <HBox.hgrow>ALWAYS</HBox.hgrow>
+            </Region>
+
+            <Button text="🏠 Dashboard" onAction="#goDashboard"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="📋 Tables" onAction="#goTables"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="🍔 Menu" onAction="#goMenu"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="📝 Orders"
+                    style="-fx-background-color: #e94560;
+                           -fx-text-fill: white;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-padding: 7 16;"/>
+        </HBox>
+    </top>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <center>
+        <HBox spacing="20" style="-fx-padding: 20;">
+
+            <!-- ─── Left: Orders TableView ─── -->
+            <VBox spacing="10">
+                <HBox.hgrow>ALWAYS</HBox.hgrow>
+
+                <Label text="Orders Management"
+                       style="-fx-font-size: 16;
+                              -fx-text-fill: white;
+                              -fx-font-weight: bold;"/>
+
+                <TableView fx:id="ordersTable"
+                           prefWidth="580" prefHeight="490"
+                           style="-fx-background-color: #16213e;
+                                  -fx-border-color: #e94560;
+                                  -fx-border-radius: 5;">
+                    <columns>
+                        <TableColumn fx:id="colId"
+                                     text="ID"       prefWidth="45"/>
+                        <TableColumn fx:id="colTable"
+                                     text="Table"    prefWidth="90"/>
+                        <TableColumn fx:id="colItem"
+                                     text="Item"     prefWidth="160"/>
+                        <TableColumn fx:id="colQuantity"
+                                     text="Qty"      prefWidth="50"/>
+                        <TableColumn fx:id="colPrice"
+                                     text="Total($)" prefWidth="80"/>
+                        <TableColumn fx:id="colStatus"
+                                     text="Status"   prefWidth="100"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No orders yet."
+                               style="-fx-text-fill: #888;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- ─── Right: Form Panel ─── -->
+            <VBox spacing="11" prefWidth="290"
+                  style="-fx-background-color: #16213e;
+                         -fx-padding: 20;
+                         -fx-background-radius: 8;
+                         -fx-border-color: #e94560;
+                         -fx-border-radius: 8;">
+
+                <Label text="Order Details"
+                       style="-fx-font-size: 15;
+                              -fx-text-fill: #e94560;
+                              -fx-font-weight: bold;"/>
+
+                <Separator/>
+
+                <!-- Table ComboBox -->
+                <Label text="Table:"
+                       style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                <ComboBox fx:id="tableCombo" prefWidth="250"
+                          style="-fx-background-color: #1a1a2e;"/>
+
+                <!-- Menu Item ComboBox -->
+                <Label text="Menu Item:"
+                       style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                <ComboBox fx:id="menuCombo" prefWidth="250"
+                          style="-fx-background-color: #1a1a2e;"/>
+
+                <!-- Quantity -->
+                <Label text="Quantity:"
+                       style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                <TextField fx:id="quantityField"
+                           promptText="e.g.  2"
+                           style="-fx-background-color: #1a1a2e;
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: #555;
+                                  -fx-padding: 8;"/>
+
+                <!-- Status ComboBox -->
+                <Label text="Status:"
+                       style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                <ComboBox fx:id="statusCombo" prefWidth="250"
+                          style="-fx-background-color: #1a1a2e;"/>
+
+                <!-- Bill Display -->
+                <HBox spacing="10" alignment="CENTER_LEFT"
+                      style="-fx-background-color: #1a1a2e;
+                             -fx-padding: 10;
+                             -fx-background-radius: 6;
+                             -fx-border-color: #ffc107;
+                             -fx-border-radius: 6;">
+                    <Label text="💰"
+                           style="-fx-font-size: 16;"/>
+                    <Label fx:id="billLabel"
+                           text="Bill: $0.00"
+                           style="-fx-font-size: 14;
+                                  -fx-text-fill: #ffc107;
+                                  -fx-font-weight: bold;"/>
+                </HBox>
+
+                <!-- Action Buttons -->
+                <VBox spacing="7" style="-fx-padding: 4 0 0 0;">
+
+                    <Button text="➕  Add Order"
+                            onAction="#addOrder"
+                            prefWidth="250"
+                            style="-fx-background-color: #28a745;
+                                   -fx-text-fill: white; -fx-font-size: 13;
+                                   -fx-cursor: hand; -fx-padding: 8;
+                                   -fx-background-radius: 5;"/>
+
+                    <Button text="✏  Update Order"
+                            onAction="#updateOrder"
+                            prefWidth="250"
+                            style="-fx-background-color: #e94560;
+                                   -fx-text-fill: white; -fx-font-size: 13;
+                                   -fx-cursor: hand; -fx-padding: 8;
+                                   -fx-background-radius: 5;"/>
+
+                    <Button text="🗑  Delete Order"
+                            onAction="#deleteOrder"
+                            prefWidth="250"
+                            style="-fx-background-color: #dc3545;
+                                   -fx-text-fill: white; -fx-font-size: 13;
+                                   -fx-cursor: hand; -fx-padding: 8;
+                                   -fx-background-radius: 5;"/>
+
+                    <Button text="💰  Calculate Bill"
+                            onAction="#calculateBill"
+                            prefWidth="250"
+                            style="-fx-background-color: #ffc107;
+                                   -fx-text-fill: #1a1a2e; -fx-font-size: 13;
+                                   -fx-cursor: hand; -fx-padding: 8;
+                                   -fx-background-radius: 5;"/>
+
+                    <Button text="🔄  Clear"
+                            onAction="#clearForm"
+                            prefWidth="250"
+                            style="-fx-background-color: #6c757d;
+                                   -fx-text-fill: white; -fx-font-size: 13;
+                                   -fx-cursor: hand; -fx-padding: 8;
+                                   -fx-background-radius: 5;"/>
+                </VBox>
+
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Name: Abd Al-Rahman Moen Hemaid
+    ID: 120240672
+    Page: Dashboard
+-->
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.DashboardController"
+            prefWidth="950" prefHeight="620"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!--  TOP NAV BAR  -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: #16213e;
+                     -fx-padding: 12 20 12 20;">
+
+            <Label text="🍽 Restaurant System"
+                   style="-fx-font-size: 18;
+                          -fx-text-fill: #e94560;
+                          -fx-font-weight: bold;"/>
+
+            <Region>
+                <HBox.hgrow>ALWAYS</HBox.hgrow>
+            </Region>
+
+            <Button text="🏠 Dashboard"
+                    style="-fx-background-color: #e94560;
+                           -fx-text-fill: white;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="📋 Tables" onAction="#goToTables"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="🍔 Menu" onAction="#goToMenu"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="📝 Orders" onAction="#goToOrders"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="🚪 Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #6c757d;
+                           -fx-text-fill: white;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-padding: 7 16;"/>
+        </HBox>
+    </top>
+
+    <!--  MAIN CONTENT  -->
+    <center>
+        <VBox alignment="CENTER" spacing="35"
+              style="-fx-padding: 40;">
+
+            <!-- Welcome Message -->
+            <VBox alignment="CENTER" spacing="6">
+                <Label fx:id="welcomeLabel"
+                       text="Welcome Back!"
+                       style="-fx-font-size: 28;
+                              -fx-text-fill: white;
+                              -fx-font-weight: bold;"/>
+                <Label text="Here's a quick overview of your restaurant today."
+                       style="-fx-font-size: 14;
+                              -fx-text-fill: #aaa;"/>
+            </VBox>
+
+            <!--  Stats Cards  -->
+            <HBox spacing="25" alignment="CENTER">
+
+                <VBox alignment="CENTER" spacing="8"
+                      prefWidth="200" prefHeight="120"
+                      style="-fx-background-color: #16213e;
+                             -fx-background-radius: 10;
+                             -fx-border-color: #e94560;
+                             -fx-border-radius: 10;
+                             -fx-padding: 20;">
+                    <Label text="📋" style="-fx-font-size: 28;"/>
+                    <Label fx:id="tablesCountLabel" text="—"
+                           style="-fx-font-size: 26;
+                                  -fx-text-fill: #e94560;
+                                  -fx-font-weight: bold;"/>
+                    <Label text="Tables"
+                           style="-fx-text-fill: #ccc; -fx-font-size: 13;"/>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="8"
+                      prefWidth="200" prefHeight="120"
+                      style="-fx-background-color: #16213e;
+                             -fx-background-radius: 10;
+                             -fx-border-color: #28a745;
+                             -fx-border-radius: 10;
+                             -fx-padding: 20;">
+                    <Label text="🍔" style="-fx-font-size: 28;"/>
+                    <Label fx:id="menuCountLabel" text="—"
+                           style="-fx-font-size: 26;
+                                  -fx-text-fill: #28a745;
+                                  -fx-font-weight: bold;"/>
+                    <Label text="Menu Items"
+                           style="-fx-text-fill: #ccc; -fx-font-size: 13;"/>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="8"
+                      prefWidth="200" prefHeight="120"
+                      style="-fx-background-color: #16213e;
+                             -fx-background-radius: 10;
+                             -fx-border-color: #ffc107;
+                             -fx-border-radius: 10;
+                             -fx-padding: 20;">
+                    <Label text="📝" style="-fx-font-size: 28;"/>
+                    <Label fx:id="ordersCountLabel" text="—"
+                           style="-fx-font-size: 26;
+                                  -fx-text-fill: #ffc107;
+                                  -fx-font-weight: bold;"/>
+                    <Label text="Orders"
+                           style="-fx-text-fill: #ccc; -fx-font-size: 13;"/>
+                </VBox>
+
+            </HBox>
+
+            <!--  Quick Actions  -->
+            <VBox alignment="CENTER" spacing="12">
+                <Label text="Quick Actions"
+                       style="-fx-font-size: 15; -fx-text-fill: #aaa;"/>
+                <HBox spacing="20" alignment="CENTER">
+
+                    <Button text="➕  Manage Tables" onAction="#goToTables"
+                            prefWidth="190" prefHeight="45"
+                            style="-fx-background-color: #e94560;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 13;
+                                   -fx-cursor: hand;
+                                   -fx-background-radius: 8;"/>
+
+                    <Button text="🍽  Manage Menu" onAction="#goToMenu"
+                            prefWidth="190" prefHeight="45"
+                            style="-fx-background-color: #28a745;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 13;
+                                   -fx-cursor: hand;
+                                   -fx-background-radius: 8;"/>
+
+                    <Button text="📋  View Orders" onAction="#goToOrders"
+                            prefWidth="190" prefHeight="45"
+                            style="-fx-background-color: #ffc107;
+                                   -fx-text-fill: #1a1a2e;
+                                   -fx-font-size: 13;
+                                   -fx-cursor: hand;
+                                   -fx-background-radius: 8;"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Name: Abd Al-Rahman Moen Hemaid
+    ID: 120240672
+    Page: Menu Management
+-->
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.MenuController"
+            prefWidth="950" prefHeight="620"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!--  TOP NAV BAR  -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: #16213e;
+                     -fx-padding: 12 20 12 20;">
+
+            <Label text="🍽 Restaurant System"
+                   style="-fx-font-size: 18;
+                          -fx-text-fill: #e94560;
+                          -fx-font-weight: bold;"/>
+
+            <Region>
+                <HBox.hgrow>ALWAYS</HBox.hgrow>
+            </Region>
+
+            <Button text="🏠 Dashboard" onAction="#goToDashboard"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="📋 Tables" onAction="#goToTables"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="🍔 Menu"
+                    style="-fx-background-color: #e94560;
+                           -fx-text-fill: white;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-padding: 7 16;"/>
+
+            <Button text="📝 Orders" onAction="#goToOrders"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #e94560;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-border-color: #e94560;
+                           -fx-border-radius: 4;
+                           -fx-padding: 7 16;"/>
+        </HBox>
+    </top>
+
+    <!--  MAIN CONTENT  -->
+    <center>
+        <VBox spacing="12" style="-fx-padding: 20;">
+
+            <!--  Filter Bar  -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="Menu Management"
+                       style="-fx-font-size: 16;
+                              -fx-text-fill: white;
+                              -fx-font-weight: bold;"/>
+                <Region>
+                    <HBox.hgrow>ALWAYS</HBox.hgrow>
+                </Region>
+                <Label text="Filter by Category:"
+                       style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                <ComboBox fx:id="filterCombo"
+                          prefWidth="150"
+                          onAction="#applyFilter"
+                          style="-fx-background-color: #16213e;
+                                 -fx-border-color: #e94560;
+                                 -fx-border-radius: 4;"/>
+            </HBox>
+
+            <!--  Table + Form  -->
+            <HBox spacing="20">
+
+                <!-- Left: TableView -->
+                <TableView fx:id="menuTableView"
+                           prefWidth="610" prefHeight="455"
+                           style="-fx-background-color: #16213e;
+                                  -fx-border-color: #e94560;
+                                  -fx-border-radius: 5;">
+                    <HBox.hgrow>ALWAYS</HBox.hgrow>
+                    <columns>
+                        <TableColumn fx:id="idColumn"
+                                     text="ID"       prefWidth="60"/>
+                        <TableColumn fx:id="nameColumn"
+                                     text="Name"     prefWidth="190"/>
+                        <TableColumn fx:id="priceColumn"
+                                     text="Price ($)" prefWidth="110"/>
+                        <TableColumn fx:id="categoryColumn"
+                                     text="Category" prefWidth="130"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No menu items found."
+                               style="-fx-text-fill: #888;"/>
+                    </placeholder>
+                </TableView>
+
+                <!-- Right: Form Panel -->
+                <VBox spacing="12" prefWidth="245"
+                      style="-fx-background-color: #16213e;
+                             -fx-padding: 22;
+                             -fx-background-radius: 8;
+                             -fx-border-color: #e94560;
+                             -fx-border-radius: 8;">
+
+                    <Label text="Item Details"
+                           style="-fx-font-size: 15;
+                                  -fx-text-fill: #e94560;
+                                  -fx-font-weight: bold;"/>
+
+                    <Separator/>
+
+                    <Label text="Item Name:"
+                           style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                    <TextField fx:id="nameField"
+                               promptText="e.g.  Grilled Chicken"
+                               style="-fx-background-color: #1a1a2e;
+                                      -fx-text-fill: white;
+                                      -fx-prompt-text-fill: #555;
+                                      -fx-padding: 8;"/>
+
+                    <Label text="Price ($):"
+                           style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                    <TextField fx:id="priceField"
+                               promptText="e.g.  12.50"
+                               style="-fx-background-color: #1a1a2e;
+                                      -fx-text-fill: white;
+                                      -fx-prompt-text-fill: #555;
+                                      -fx-padding: 8;"/>
+
+                    <Label text="Category:"
+                           style="-fx-text-fill: #ccc; -fx-font-size: 12;"/>
+                    <ComboBox fx:id="categoryCombo" prefWidth="201"
+                              style="-fx-background-color: #1a1a2e;"/>
+
+                    <VBox spacing="8" style="-fx-padding: 6 0 0 0;">
+                        <Button text="➕  Add Item"    onAction="#handleAdd"
+                                prefWidth="201"
+                                style="-fx-background-color: #28a745;
+                                       -fx-text-fill: white; -fx-font-size: 13;
+                                       -fx-cursor: hand; -fx-padding: 8;
+                                       -fx-background-radius: 5;"/>
+                        <Button text="✏  Update Item" onAction="#handleUpdate"
+                                prefWidth="201"
+                                style="-fx-background-color: #e94560;
+                                       -fx-text-fill: white; -fx-font-size: 13;
+                                       -fx-cursor: hand; -fx-padding: 8;
+                                       -fx-background-radius: 5;"/>
+                        <Button text="🗑  Delete Item" onAction="#handleDelete"
+                                prefWidth="201"
+                                style="-fx-background-color: #dc3545;
+                                       -fx-text-fill: white; -fx-font-size: 13;
+                                       -fx-cursor: hand; -fx-padding: 8;
+                                       -fx-background-radius: 5;"/>
+                        <Button text="🔄  Clear"       onAction="#handleClear"
+                                prefWidth="201"
+                                style="-fx-background-color: #6c757d;
+                                       -fx-text-fill: white; -fx-font-size: 13;
+                                       -fx-cursor: hand; -fx-padding: 8;
+                                       -fx-background-radius: 5;"/>
+                    </VBox>
+
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>
